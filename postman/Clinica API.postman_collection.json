@@ -1,0 +1,287 @@
+{
+  "info": {
+    "name": "Clinica API",
+    "description": "Coleccion base para probar autenticacion, pacientes, citas, consultas, recetas e inventario.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "patientId",
+      "value": ""
+    },
+    {
+      "key": "doctorId",
+      "value": ""
+    },
+    {
+      "key": "appointmentId",
+      "value": ""
+    },
+    {
+      "key": "consultationId",
+      "value": ""
+    },
+    {
+      "key": "medicationId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth - Login Admin",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@clinica.test\",\n  \"password\": \"Admin123!\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/auth/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "auth",
+            "login"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Users - Listar",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/users",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Patients - Crear",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"documentNumber\": \"0614-010101-101-1\",\n  \"firstName\": \"Carlos\",\n  \"lastName\": \"Hernandez\",\n  \"birthDate\": \"1995-04-16\",\n  \"gender\": \"masculino\",\n  \"phone\": \"7777-1234\",\n  \"address\": \"San Salvador\",\n  \"chronicDiseases\": \"Hipertension\",\n  \"allergies\": \"Penicilina\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/patients",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "patients"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Patients - Historial Clinico",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/patients/{{patientId}}/clinical-history",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "patients",
+            "{{patientId}}",
+            "clinical-history"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Appointments - Crear",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"patientId\": \"{{patientId}}\",\n  \"doctorId\": \"{{doctorId}}\",\n  \"scheduledAt\": \"2026-07-02T15:00:00.000Z\",\n  \"reason\": \"Control general\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/appointments",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "appointments"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Appointments - Confirmar",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"confirmed\",\n  \"notes\": \"Paciente confirmo por telefono\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/appointments/{{appointmentId}}/status",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "appointments",
+            "{{appointmentId}}",
+            "status"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Consultations - Crear",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"appointmentId\": \"{{appointmentId}}\",\n  \"reason\": \"Dolor de garganta y fiebre\",\n  \"cie10Code\": \"J02.9\",\n  \"diagnosis\": \"Faringitis aguda no especificada\",\n  \"notes\": \"Reposo e hidratacion\",\n  \"suggestedNextAppointmentAt\": \"2026-07-15T15:00:00.000Z\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/consultations",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "consultations"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Inventory - Crear Medicamento",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Acetaminofen 500mg\",\n  \"type\": \"medicamento\",\n  \"unit\": \"tabletas\",\n  \"stock\": 100,\n  \"minStock\": 20\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/inventory/medications",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "inventory",
+            "medications"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Prescriptions - Crear",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"consultationId\": \"{{consultationId}}\",\n  \"items\": [\n    {\n      \"medicationId\": \"{{medicationId}}\",\n      \"quantity\": 10,\n      \"dose\": \"1 tableta\",\n      \"frequency\": \"Cada 8 horas\",\n      \"duration\": \"5 dias\"\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/prescriptions",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "prescriptions"
+          ]
+        }
+      }
+    }
+  ]
+}
+

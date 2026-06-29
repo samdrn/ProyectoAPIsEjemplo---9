@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+.env
+database.sqlite
+.npm-cache/
+postgres-data/
+*.log
+.DS_Store
